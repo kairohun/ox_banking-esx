@@ -1,0 +1,116 @@
+/** Inclusive date range used by the log / invoice filters */
+export interface DateRange {
+  from?: Date;
+  to?: Date;
+}
+
+export type AccountRole = 'viewer' | 'contributor' | 'manager' | 'owner';
+
+export interface AccountPermissions {
+  deposit: boolean;
+  withdraw: boolean;
+  addUser: boolean;
+  removeUser: boolean;
+  manageUser: boolean;
+  transferOwnership: boolean;
+  viewHistory: boolean;
+  manageAccount: boolean;
+  closeAccount: boolean;
+  sendInvoice: boolean;
+  payInvoice: boolean;
+}
+export type AccessTableUser = {
+  name: string;
+  role: AccountRole;
+  stateId: string;
+};
+
+export interface Transaction {
+  id: number;
+  date: number;
+  amount: number;
+  type: 'inbound' | 'outbound';
+  message?: string;
+}
+
+export interface Invoice {
+  id: number;
+  amount: number;
+  dueDate: number;
+  paidAt?: number;
+  label: string;
+  status: 'paid' | 'unpaid' | 'overdue';
+}
+
+export interface DashboardData {
+  balance: number;
+  overview?: {
+    day: string;
+    income: number;
+    expenses: number;
+  }[];
+  transactions?: Transaction[];
+  invoices: Invoice[];
+}
+
+export interface AccessTableData {
+  numberOfPages: number;
+  users: AccessTableUser[];
+}
+
+export interface RawLogItem {
+  id: number;
+  fromId: number;
+  toId: number;
+  name: string;
+  message: string;
+  amount: number;
+  date: number;
+  fromAccountLabel?: string;
+  toAccountLabel?: string;
+}
+
+export type LogItem = RawLogItem & {
+  type: 'inbound' | 'outbound';
+  newBalance: number;
+};
+
+export type LogsFilters = {
+  search: string;
+  page: number;
+  date?: DateRange;
+  type?: 'inbound' | 'outbound' | 'combined';
+};
+
+export type InvoicesFilters = {
+  search: string;
+  page: number;
+  type: 'unpaid' | 'paid' | 'sent';
+  date?: DateRange;
+};
+
+export type BaseInvoice = {
+  id: number;
+  type: 'unpaid' | 'paid' | 'sent';
+  label: string;
+  message: string;
+  amount: number;
+  dueDate: number;
+  sentBy?: string;
+  sentAt: number;
+};
+
+export type UnpaidInvoice = BaseInvoice & {
+  type: 'unpaid';
+};
+
+export type PaidInvoice = BaseInvoice & {
+  type: 'paid';
+  paidBy: string;
+  paidAt: number;
+};
+
+export type SentInvoice = BaseInvoice & {
+  type: 'sent';
+  status: 'paid' | 'sent' | 'overdue';
+};

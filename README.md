@@ -1,6 +1,6 @@
 # ox_banking
 
-A complete banking system for FiveM for the [esx_core](https://github.com/esx-framework) framework implementing shared accounts, logs, invoices and more.
+A complete banking system for FiveM for the [ox_core](https://github.com/overextended/ox_core) framework implementing shared accounts, logs, invoices and more.
 
 ![](https://img.shields.io/github/downloads/overextended/ox_banking/total?logo=github)
 ![](https://img.shields.io/github/downloads/overextended/ox_banking/latest/total?logo=github)
@@ -43,8 +43,3 @@ A complete banking system for FiveM for the [esx_core](https://github.com/esx-fr
 - [ox_inventory](https://github.com/overextended/ox_inventory)
 - [ox_lib](https://github.com/overextended/ox_lib)
 - [oxmysql](https://github.com/overextended/oxmysql)
-
-## Disclaimer
-
-- This script was created by the [Overextended Team](https://github.com/overextended)
-- Original Repository [ox_banking](https://github.com/overextended/ox_banking)

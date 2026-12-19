@@ -1,0 +1,69 @@
+{
+  "WithdrawAmounts": [50, 100, 250, 500, 1000, 2500],
+  "UseOxTarget": false,
+  "BankBlip": {
+    "sprite": 207,
+    "colour": 2,
+    "scale": 0.6
+  },
+  "DefaultAccountLabel": "Personal",
+  "GroupAccountRoles": {
+    "default": {
+      "boss": "manager"
+    }
+  },
+  "Roles": {
+    "viewer": {
+      "deposit": false,
+      "withdraw": false,
+      "addUser": false,
+      "removeUser": false,
+      "manageUser": false,
+      "transferOwnership": false,
+      "viewHistory": true,
+      "manageAccount": false,
+      "closeAccount": false,
+      "sendInvoice": false,
+      "payInvoice": false
+    },
+    "contributor": {
+      "deposit": true,
+      "withdraw": false,
+      "addUser": false,
+      "removeUser": false,
+      "manageUser": false,
+      "transferOwnership": false,
+      "viewHistory": true,
+      "manageAccount": false,
+      "closeAccount": false,
+      "sendInvoice": false,
+      "payInvoice": false
+    },
+    "manager": {
+      "deposit": true,
+      "withdraw": true,
+      "addUser": true,
+      "removeUser": true,
+      "manageUser": true,
+      "transferOwnership": false,
+      "viewHistory": true,
+      "manageAccount": true,
+      "closeAccount": false,
+      "sendInvoice": true,
+      "payInvoice": true
+    },
+    "owner": {
+      "deposit": true,
+      "withdraw": true,
+      "addUser": true,
+      "removeUser": true,
+      "manageUser": true,
+      "transferOwnership": true,
+      "viewHistory": true,
+      "manageAccount": true,
+      "closeAccount": true,
+      "sendInvoice": true,
+      "payInvoice": true
+    }
+  }
+}
